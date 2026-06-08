@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Pizzeria La Vita – Authentische italienische Küche in Georgsmarienhütte. Pizza, Pasta, Salate & Lieferservice." />
+  <title>Pizzeria La Vita – Georgsmarienhütte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --bg2: #161616;
+      --bg3: #1c1c1c;
+      --bg4: #222222;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --gold: #c8a96e;
+      --gold2: #e2c48a;
+      --gold3: rgba(200,169,110,0.12);
+      --red: #b83a2b;
+      --red2: #d44d3c;
+      --cream: #f2ebe0;
+      --cream2: rgba(242,235,224,0.72);
+      --cream3: rgba(242,235,224,0.38);
+      --olive: #7a8c52;
+      --olive2: #9aae68;
+      --nav-h: 68px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .serif { font-family: 'Cormorant Garamond', serif; }
+    img { display: block; max-width: 100%; }
+    button, a { cursor: pointer; text-decoration: none; color: inherit; }
+    input, select, textarea { font-family: inherit; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ── VIEWS ── */
+    .view { display: none; min-height: 100dvh; }
+    .view.active { display: block; }
+    .view-enter { animation: vEnter 0.38s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+    @keyframes vEnter { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: calc(var(--nav-h) + var(--safe-top));
+      padding-top: var(--safe-top);
+      background: rgba(15,15,15,0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      transition: box-shadow 0.3s;
+    }
+    #nav.elevated { box-shadow: 0 4px 40px rgba(0,0,0,0.6); }
+    .nav-inner {
+      width: 100%; max-width: 1280px; margin: 0 auto;
+      padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: var(--nav-h);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-img {
+      width: 42px; height: 42px;
+      border-radius: 10px; overflow: hidden;
+      border: 1.5px solid rgba(200,169,110,0.45);
+      flex-shrink: 0;
+    }
+    .nav-logo-img img { width:100%; height:100%; object-fit:cover; }
+    .nav-logo-text { line-height: 1; }
+    .nav-logo-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:600; color:var(--cream); }
+    .nav-logo-sub { font-size:0.62rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-top:2px; }
+    .nav-right { display:flex; align-items:center; gap:10px; }
+    .nav-cart-btn {
+      position:relative; width:44px; height:44px;
+      border-radius:10px; border:1px solid var(--border2);
+      background:var(--bg3); display:flex; align-items:center; justify-content:center;
+      transition: all 0.2s;
+    }
+    .nav-cart-btn:active { transform:scale(0.93); }
+    .cart-badge {
+      position:absolute; top:-5px; right:-5px;
+      width:18px; height:18px; border-radius:50%;
+      background:var(--red); color:#fff; font-size:0.65rem; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+      border: 1.5px solid var(--bg);
+      opacity: 0; transform: scale(0.5);
+      transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .cart-badge.visible { opacity:1; transform:scale(1); }
+    .hamburger-btn {
+      width:44px; height:44px; border-radius:10px;
+      border:1px solid var(--border2); background:var(--bg3);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+      transition: all 0.2s;
+    }
+    .hamburger-btn:active { transform:scale(0.93); }
+    .ham-line {
+      width:18px; height:1.5px; background:var(--cream);
+      border-radius:2px; transition: all 0.3s;
+      transform-origin: center;
+    }
+    .hamburger-btn.open .ham-line:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+    .hamburger-btn.open .ham-line:nth-child(2) { opacity:0; transform:scaleX(0); }
+    .hamburger-btn.open .ham-line:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+    /* Desktop nav links */
+    .nav-links-desktop {
+      display:none;
+    }
+    @media (min-width:900px) {
+      .nav-links-desktop { display:flex; align-items:center; gap:6px; }
+      .hamburger-btn { display:none; }
+      .nav-cart-btn { display:flex; }
+    }
+    .nav-link-d {
+      padding:8px 14px; border-radius:8px;
+      font-size:0.82rem; font-weight:500; letter-spacing:0.02em;
+      color:var(--cream2); transition:all 0.2s;
+    }
+    .nav-link-d:hover, .nav-link-d.active { color:var(--gold2); background:var(--gold3); }
+    .nav-cta-d {
+      padding:9px 18px; border-radius:8px;
+      background:var(--red); color:#fff;
+      font-size:0.82rem; font-weight:600; letter-spacing:0.03em;
+      transition:all 0.2s;
+    }
+    .nav-cta-d:hover { background:var(--red2); transform:translateY(-1px); }
+
+    /* ── MOBILE DRAWER ── */
+    #mobileDrawer {
+      position:fixed; inset:0; z-index:800;
+      pointer-events:none;
+    }
+    #drawerBackdrop {
+      position:absolute; inset:0;
+      background:rgba(0,0,0,0.7);
+      opacity:0; transition:opacity 0.35s;
+    }
+    #drawerPanel {
+      position:absolute; top:0; right:0; bottom:0;
+      width:min(320px, 85vw);
+      background:var(--bg2);
+      border-left:1px solid var(--border2);
+      transform:translateX(100%);
+      transition:transform 0.38s cubic-bezier(0.25,0.46,0.45,0.94);
+      padding-top:calc(var(--nav-h) + var(--safe-top) + 16px);
+      display:flex; flex-direction:column;
+      overflow-y:auto;
+    }
+    #mobileDrawer.open { pointer-events:all; }
+    #mobileDrawer.open #drawerBackdrop { opacity:1; }
+    #mobileDrawer.open #drawerPanel { transform:translateX(0); }
+    .drawer-link {
+      display:flex; align-items:center; gap:14px;
+      padding:17px 24px;
+      font-size:1.05rem; font-weight:500; color:var(--cream2);
+      border-bottom:1px solid var(--border);
+      transition:all 0.2s;
+    }
+    .drawer-link:active { background:var(--bg3); color:var(--gold2); }
+    .drawer-link .dl-icon { font-size:1.3rem; }
+    .drawer-link.active { color:var(--gold); background:var(--gold3); }
+    .drawer-cta {
+      margin:20px 24px;
+      padding:16px; border-radius:12px;
+      background:var(--red); color:#fff;
+      text-align:center; font-weight:700; font-size:1rem; letter-spacing:0.03em;
+      border:none; display:block;
+    }
+    .drawer-phone {
+      margin:0 24px 24px;
+      padding:14px 16px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border2);
+      display:flex; align-items:center; gap:12px;
+      font-size:0.95rem; color:var(--gold2);
+    }
+    .spacer { flex:1; }
+
+    /* ── BODY OFFSET ── */
+    .page-content { padding-top: calc(var(--nav-h) + var(--safe-top)); }
+
+    /* ── BUTTONS ── */
+    .btn-red {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:15px 28px; border-radius:12px;
+      background:var(--red); color:#fff;
+      font-size:0.9rem; font-weight:600; letter-spacing:0.04em;
+      border:none; transition:all 0.25s; min-height:52px;
+    }
+    .btn-red:hover { background:var(--red2); transform:translateY(-2px); box-shadow:0 8px 28px rgba(184,58,43,0.4); }
+    .btn-red:active { transform:scale(0.97); }
+    .btn-gold {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:15px 28px; border-radius:12px;
+      background:linear-gradient(135deg, var(--gold) 0%, #a8893a 100%);
+      color:#0f0f0f; font-size:0.9rem; font-weight:700; letter-spacing:0.04em;
+      border:none; transition:all 0.25s; min-height:52px;
+    }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(200,169,110,0.35); }
+    .btn-outline {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:14px 24px; border-radius:12px;
+      background:transparent; color:var(--gold2);
+      font-size:0.9rem; font-weight:500;
+      border:1px solid rgba(200,169,110,0.4);
+      transition:all 0.25s; min-height:52px;
+    }
+    .btn-outline:hover { background:var(--gold3); border-color:var(--gold); }
+    .btn-outline:active { transform:scale(0.97); }
+    .btn-ghost {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:13px 22px; border-radius:10px;
+      background:var(--bg3); color:var(--cream2);
+      font-size:0.85rem; font-weight:500;
+      border:1px solid var(--border2);
+      transition:all 0.2s; min-height:48px;
+    }
+    .btn-ghost:hover { background:var(--bg4); color:var(--cream); }
+
+    /* ── SECTION HEADERS ── */
+    .section-eyebrow {
+      display:flex; align-items:center; gap:12px;
+      margin-bottom:10px;
+    }
+    .eyebrow-line { flex:0 0 36px; height:1px; background:rgba(200,169,110,0.4); }
+    .eyebrow-text {
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic; font-size:0.82rem;
+      letter-spacing:0.28em; text-transform:uppercase;
+      color:var(--gold); white-space:nowrap;
+    }
+    .section-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.2rem,7vw,3.8rem);
+      font-weight:600; line-height:1.06;
+      color:var(--cream);
+    }
+    .divider { height:1px; background:linear-gradient(to right,transparent,var(--border2),transparent); margin:40px 0; }
+
+    /* ── CARDS ── */
+    .glass-card {
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+    }
+
+    /* ── BADGES ── */
+    .badge {
+      display:inline-flex; align-items:center;
+      padding:3px 10px; border-radius:20px;
+      font-size:0.6rem; font-weight:700;
+      letter-spacing:0.1em; text-transform:uppercase;
+    }
+    .badge-red { background:var(--red); color:#fff; }
+    .badge-gold { background:linear-gradient(135deg,var(--gold),#a08030); color:#0f0f0f; }
+    .badge-green { background:var(--olive); color:#fff; }
+
+    /* ── FORM INPUTS ── */
+    .field-label {
+      display:block; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--cream3); margin-bottom:8px; font-weight:500;
+    }
+    .field-input {
+      width:100%; padding:14px 16px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border2);
+      color:var(--cream); font-size:0.95rem; font-family:inherit;
+      transition:all 0.2s; outline:none;
+      -webkit-appearance:none; appearance:none;
+    }
+    .field-input::placeholder { color:var(--cream3); }
+    .field-input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,169,110,0.12); }
+    .field-input.error { border-color:var(--red); }
+    .field-input option { background:var(--bg3); color:var(--cream); }
+    .field-error { font-size:0.78rem; color:var(--red2); margin-top:6px; display:none; }
+    .field-error.show { display:block; }
+
+    /* ══════════════════════════════════════════
+       VIEW: HOME
+    ══════════════════════════════════════════ */
+    #view-home .hero {
+      position:relative; width:100%;
+      height:100dvh; min-height:580px;
+      overflow:hidden; display:flex; align-items:flex-end;
+    }
+    #heroVideo {
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; object-position:center;
+    }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top,
+        rgba(10,10,10,0.97) 0%,
+        rgba(10,10,10,0.65) 38%,
+        rgba(10,10,10,0.2) 70%,
+        transparent 100%);
+    }
+    .hero-content {
+      position:relative; z-index:2;
+      padding:0 20px calc(80px + var(--safe-bottom)) 20px;
+      width:100%; max-width:700px;
+    }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      margin-bottom:14px;
+    }
+    .hero-eyebrow-line { width:28px; height:1px; background:var(--gold); }
+    .hero-eyebrow-text {
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic; font-size:0.8rem;
+      letter-spacing:0.28em; text-transform:uppercase; color:var(--gold);
+    }
+    .hero-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(3.2rem,14vw,6rem);
+      font-weight:700; line-height:0.95;
+      color:var(--cream); margin-bottom:6px;
+    }
+    .hero-title-gold { color:var(--gold); display:block; }
+    .hero-sub {
+      font-family:'Cormorant Garamond',serif;
+      font-style:italic; font-size:clamp(1.1rem,4vw,1.4rem);
+      color:rgba(242,235,224,0.75); margin-bottom:22px;
+    }
+    .hero-stats {
+      display:flex; gap:24px; margin-bottom:28px; flex-wrap:wrap;
+    }
+    .hero-stat-val {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.9rem; font-weight:700; color:var(--gold);
+      line-height:1;
+    }
+    .hero-stat-lbl {
+      font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--cream3); margin-top:3px;
+    }
+    .hero-btns { display:flex; flex-wrap:wrap; gap:12px; }
+
+    /* Trust strip */
+    .trust-strip {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:2px; padding:2px;
+      background:var(--bg);
+    }
+    @media(min-width:640px) { .trust-strip { grid-template-columns:repeat(4,1fr); } }
+    .trust-item {
+      display:flex; align-items:center; gap:12px;
+      padding:18px 14px;
+      background:var(--bg2);
+    }
+    .trust-icon {
+      width:36px; height:36px; border-radius:9px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1rem;
+    }
+    .trust-title { font-size:0.82rem; font-weight:600; color:var(--cream); }
+    .trust-sub { font-size:0.72rem; color:var(--cream3); margin-top:2px; }
+
+    /* About section */
+    .about-section { padding:60px 20px; max-width:1100px; margin:0 auto; }
+    .about-grid { display:grid; gap:40px; }
+    @media(min-width:768px) { .about-grid { grid-template-columns:1fr 1fr; align-items:center; } }
+    .about-img-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .about-img-main { border-radius:16px; overflow:hidden; height:260px; }
+    .about-img-main img { width:100%; height:100%; object-fit:cover; }
+    .about-img-side { display:flex; flex-direction:column; gap:10px; }
+    .about-img-sm { border-radius:12px; overflow:hidden; height:120px; }
+    .about-img-sm img { width:100%; height:100%; object-fit:cover; }
+    .about-review-card {
+      border-radius:12px; padding:14px;
+      background:var(--bg3); border:1px solid rgba(200,169,110,0.2);
+      flex:1;
+    }
+    .stars { color:var(--gold); font-size:0.9rem; letter-spacing:2px; }
+
+    /* Scroll CTA */
+    .scroll-cta {
+      position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+      z-index:3; display:flex; flex-direction:column; align-items:center; gap:6px;
+      animation:scrollBounce 2.4s ease-in-out infinite;
+    }
+    .scroll-cta span { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* Testimonials */
+    .testimonials { padding:50px 0; overflow:hidden; }
+    .testimonials-inner { padding:0 20px; max-width:1100px; margin:0 auto; }
+    .testimonials-grid { display:grid; gap:14px; }
+    @media(min-width:768px) { .testimonials-grid { grid-template-columns:repeat(3,1fr); } }
+    .testimonial-card {
+      padding:24px;
+      background:var(--bg2); border:1px solid var(--border);
+      border-radius:16px;
+    }
+    .testimonial-text { font-size:0.9rem; color:var(--cream2); line-height:1.7; font-style:italic; margin:12px 0 16px; }
+    .testimonial-author { display:flex; align-items:center; gap:10px; }
+    .author-avatar {
+      width:38px; height:38px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:0.9rem; color:#fff; flex-shrink:0;
+    }
+    .author-name { font-size:0.85rem; font-weight:600; color:var(--cream); }
+    .author-meta { font-size:0.72rem; color:var(--cream3); }
+
+    /* ══════════════════════════════════════════
+       VIEW: MENU
+    ══════════════════════════════════════════ */
+    .menu-view-inner { padding:40px 20px; max-width:1100px; margin:0 auto; }
+    .menu-tabs {
+      display:flex; gap:8px; padding:0 20px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none; margin-bottom:32px;
+    }
+    .menu-tabs::-webkit-scrollbar { display:none; }
+    .menu-tab {
+      flex-shrink:0; padding:10px 20px; border-radius:10px;
+      font-size:0.85rem; font-weight:600; letter-spacing:0.03em;
+      background:var(--bg3); border:1px solid var(--border2);
+      color:var(--cream2); transition:all 0.25s; min-height:44px;
+    }
+    .menu-tab.active {
+      background:var(--red); color:#fff; border-color:var(--red);
+      box-shadow:0 4px 18px rgba(184,58,43,0.35);
+    }
+    .menu-grid { display:grid; gap:14px; padding:0 20px; max-width:1100px; margin:0 auto; }
+    @media(min-width:600px) { .menu-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(min-width:960px) { .menu-grid { grid-template-columns:repeat(3,1fr); } }
+    .menu-card {
+      background:var(--bg2); border:1px solid var(--border);
+      border-radius:16px; overflow:hidden;
+      transition:transform 0.35s, box-shadow 0.35s;
+    }
+    .menu-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,0.5); }
+    .menu-card-img { height:190px; position:relative; overflow:hidden; }
+    .menu-card-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s; }
+    .menu-card:hover .menu-card-img img { transform:scale(1.07); }
+    .menu-card-body { padding:18px; }
+    .menu-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:6px; }
+    .menu-card-name { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--cream); line-height:1.2; }
+    .menu-card-price { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:700; color:var(--gold); white-space:nowrap; }
+    .menu-card-desc { font-size:0.8rem; color:var(--cream3); line-height:1.65; margin:8px 0 14px; }
+    .add-btn {
+      width:100%; padding:12px; border-radius:10px;
+      background:var(--bg3); border:1px solid var(--border2);
+      color:var(--cream2); font-size:0.85rem; font-weight:500;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      transition:all 0.2s; min-height:44px;
+    }
+    .add-btn:hover { background:var(--red); color:#fff; border-color:var(--red); }
+    .add-btn:active { transform:scale(0.97); }
+    .qty-ctrl {
+      display:flex; align-items:center; gap:2px;
+    }
+    .qty-btn {
+      width:36px; height:36px; border-radius:8px;
+      background:var(--bg4); border:1px solid var(--border2);
+      color:var(--cream); font-size:1.1rem; display:flex;
+      align-items:center; justify-content:center;
+      transition:all 0.15s;
+    }
+    .qty-btn:hover { background:var(--red); border-color:var(--red); }
+    .qty-btn:active { transform:scale(0.9); }
+    .qty-val { min-width:32px; text-align:center; font-weight:700; color:var(--cream); font-size:0.95rem; }
+
+    /* ══════════════════════════════════════════
+       VIEW: DELIVERY (BESTELLEN)
+    ══════════════════════════════════════════ */
+    .order-view { padding:32px 20px; max-width:800px; margin:0 auto; }
+    .order-info-banner {
+      border-radius:14px; padding:18px 20px;
+      background:var(--bg2); border:1px solid var(--border2);
+      margin-bottom:28px;
+    }
+    .delivery-pickup-toggle {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:8px; margin-bottom:28px;
+    }
+    .toggle-opt {
+      padding:14px 16px; border-radius:12px; text-align:center;
+      background:var(--bg3); border:1px solid var(--border2);
+      font-size:0.88rem; font-weight:600; color:var(--cream2);
+      transition:all 0.25s; cursor:pointer; min-height:48px;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .toggle-opt.active {
+      background:var(--gold3); border-color:var(--gold);
+      color:var(--gold2);
+    }
+    .order-section-title {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.45rem; font-weight:600; color:var(--cream);
+      margin-bottom:16px; padding-bottom:12px;
+      border-bottom:1px solid var(--border);
+    }
+    .order-item-list { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+    .order-item {
+      display:flex; align-items:center; gap:14px;
+      padding:14px; border-radius:14px;
+      background:var(--bg2); border:1px solid var(--border);
+    }
+    .order-item-img { width:64px; height:64px; border-radius:10px; overflow:hidden; flex-shrink:0; }
+    .order-item-img img { width:100%; height:100%; object-fit:cover; }
+    .order-item-info { flex:1; min-width:0; }
+    .order-item-name { font-size:0.92rem; font-weight:600; color:var(--cream); }
+    .order-item-price { font-size:0.82rem; color:var(--gold); margin-top:3px; }
+    .order-item-ctrl { flex-shrink:0; }
+
+    /* Floating cart bar */
+    #floatingCart {
+      position:fixed; bottom:calc(20px + var(--safe-bottom)); left:50%;
+      transform:translateX(-50%) translateY(120%);
+      z-index:700;
+      background:var(--red); border-radius:16px;
+      padding:16px 24px; min-width:280px; max-width:90vw;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 12px 40px rgba(184,58,43,0.5);
+      transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      cursor:pointer;
+    }
+    #floatingCart.show { transform:translateX(-50%) translateY(0); }
+    .fcart-left { display:flex; align-items:center; gap:12px; }
+    .fcart-count {
+      width:30px; height:30px; border-radius:8px;
+      background:rgba(255,255,255,0.25);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:800; font-size:0.95rem; color:#fff;
+    }
+    .fcart-label { font-size:0.88rem; font-weight:600; color:#fff; }
+    .fcart-total { font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:#fff; }
+
+    /* ══════════════════════════════════════════
+       CART DRAWER
+    ══════════════════════════════════════════ */
+    #cartDrawer {
+      position:fixed; inset:0; z-index:950;
+      pointer-events:none;
+    }
+    #cartBackdrop {
+      position:absolute; inset:0; background:rgba(0,0,0,0.75);
+      opacity:0; transition:opacity 0.3s;
+    }
+    #cartPanel {
+      position:absolute; bottom:0; left:0; right:0;
+      background:var(--bg2);
+      border-radius:20px 20px 0 0;
+      border:1px solid var(--border2);
+      border-bottom:none;
+      max-height:92dvh;
+      transform:translateY(100%);
+      transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+      display:flex; flex-direction:column;
+      overflow:hidden;
+    }
+    @media(min-width:640px) {
+      #cartPanel {
+        left:50%; right:auto;
+        width:min(500px,96vw);
+        transform:translate(-50%,100%);
+        bottom:20px; border-radius:20px; border:1px solid var(--border2);
+      }
+    }
+    #cartDrawer.open { pointer-events:all; }
+    #cartDrawer.open #cartBackdrop { opacity:1; }
+    #cartDrawer.open #cartPanel {
+      transform:translateY(0);
+    }
+    @media(min-width:640px) {
+      #cartDrawer.open #cartPanel { transform:translate(-50%,0); }
+    }
+    .cart-handle { width:36px; height:4px; border-radius:2px; background:var(--border2); margin:14px auto 0; flex-shrink:0; }
+    .cart-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 20px 14px; border-bottom:1px solid var(--border); flex-shrink:0;
+    }
+    .cart-title { font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; color:var(--cream); }
+    .cart-close {
+      width:36px; height:36px; border-radius:9px;
+      background:var(--bg3); border:1px solid var(--border2);
+      display:flex; align-items:center; justify-content:center; color:var(--cream2);
+    }
+    .cart-body { flex:1; overflow-y:auto; padding:16px 20px; -webkit-overflow-scrolling:touch; }
+    .cart-empty { text-align:center; padding:50px 0; color:var(--cream3); }
+    .cart-empty-icon { font-size:3rem; margin-bottom:12px; }
+    .cart-line-item {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 0; border-bottom:1px solid var(--border);
+    }
+    .cli-img { width:58px; height:58px; border-radius:10px; overflow:hidden; flex-shrink:0; }
+    .cli-img img { width:100%; height:100%; object-fit:cover; }
+    .cli-info { flex:1; min-width:0; }
+    .cli-name { font-size:0.88rem; font-weight:600; color:var(--cream); }
+    .cli-price { font-size:0.82rem; color:var(--gold); margin-top:3px; }
+    .cli-ctrl { flex-shrink:0; display:flex; align-items:center; gap:6px; }
+    .cli-del { width:28px; height:28px; border-radius:7px; background:rgba(184,58,43,0.15); border:1px solid rgba(184,58,43,0.25); color:var(--red2); display:flex;align-items:center;justify-content:center; font-size:0.9rem; transition:all 0.2s; }
+    .cli-del:hover { background:var(--red); color:#fff; }
+
+    /* Delivery form in cart */
+    .cart-delivery-form { padding:16px 0; }
+    .type-toggle { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
+    .type-btn {
+      padding:12px; border-radius:10px; text-align:center;
+      background:var(--bg3); border:1px solid var(--border2);
+      font-size:0.85rem; font-weight:600; color:var(--cream2);
+      transition:all 0.2s; cursor:pointer; min-height:44px;
+    }
+    .type-btn.active { background:var(--gold3); border-color:var(--gold); color:var(--gold2); }
+    .cart-footer {
+      padding:16px 20px; border-top:1px solid var(--border);
+      background:var(--bg2); flex-shrink:0;
+      padding-bottom:calc(16px + var(--safe-bottom));
+    }
+    .cart-total-row {
+      display:flex; justify-content:space-between; align-items:baseline;
+      margin-bottom:6px;
+    }
+    .cart-total-lbl { font-size:0.8rem; color:var(--cream3); }
+    .cart-total-val { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:700; color:var(--cream); }
+    .cart-min-note { font-size:0.72rem; color:var(--cream3); margin-bottom:14px; }
+
+    /* Order success */
+    #orderSuccess { display:none; }
+    #orderSuccess.show { display:flex; flex-direction:column; align-items:center; }
+    .success-circle {
+      width:72px; height:72px; border-radius:50%;
+      background:rgba(122,140,82,0.15); border:2px solid var(--olive);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; margin-bottom:18px;
+      animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+    /* ══════════════════════════════════════════
+       VIEW: RESERVATION
+    ══════════════════════════════════════════ */
+    .res-view { padding:40px 20px; max-width:680px; margin:0 auto; }
+    .res-phone-banner {
+      border-radius:14px; padding:20px;
+      background:linear-gradient(135deg, rgba(200,169,110,0.12), rgba(200,169,110,0.05));
+      border:1px solid rgba(200,169,110,0.3);
+      display:flex; align-items:center; gap:16px;
+      margin-bottom:32px;
+      text-decoration:none;
+    }
+    .res-phone-icon { font-size:1.6rem; flex-shrink:0; }
+    .res-phone-label { font-size:0.75rem; color:var(--cream3); letter-spacing:0.08em; text-transform:uppercase; }
+    .res-phone-num { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:700; color:var(--gold2); line-height:1.1; }
+    .res-form-card {
+      background:var(--bg2); border:1px solid var(--border);
+      border-radius:20px; padding:28px 20px;
+    }
+    .guest-stepper {
+      display:flex; align-items:center; gap:12px;
+    }
+    .step-btn {
+      width:48px; height:48px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border2);
+      color:var(--cream); font-size:1.2rem; display:flex;
+      align-items:center; justify-content:center; flex-shrink:0;
+      transition:all 0.2s;
+    }
+    .step-btn:hover { background:var(--red); border-color:var(--red); }
+    .step-display {
+      flex:1; padding:13px 16px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border2);
+      text-align:center; font-weight:700; color:var(--cream); font-size:1rem;
+    }
+
+    /* Booking success */
+    #resSuccess {
+      display:none; flex-direction:column; align-items:center; text-align:center;
+      padding:20px 0;
+    }
+    #resSuccess.show { display:flex; }
+    .res-code {
+      background:var(--bg3); border:1px solid rgba(200,169,110,0.25);
+      border-radius:12px; padding:16px 24px; margin:16px 0;
+      font-family:monospace; font-size:1.5rem; font-weight:700; color:var(--cream);
+      letter-spacing:0.15em;
+    }
+
+    /* ══════════════════════════════════════════
+       VIEW: EVENTS
+    ══════════════════════════════════════════ */
+    .events-view { padding:40px 20px; max-width:1100px; margin:0 auto; }
+    .events-hero-img {
+      height:280px; border-radius:20px; overflow:hidden; margin-bottom:36px;
+      position:relative;
+    }
+    @media(min-width:768px) { .events-hero-img { height:400px; } }
+    .events-hero-img img { width:100%; height:100%; object-fit:cover; }
+    .events-hero-img::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(10,10,10,0.85) 0%,transparent 60%);
+    }
+    .events-hero-overlay {
+      position:absolute; bottom:0; left:0; right:0; z-index:1;
+      padding:24px 24px 30px;
+    }
+    .events-grid { display:grid; gap:14px; }
+    @media(min-width:640px) { .events-grid { grid-template-columns:repeat(2,1fr); } }
+    .event-card {
+      padding:24px; border-radius:16px;
+      background:var(--bg2); border:1px solid var(--border);
+      transition:all 0.3s;
+    }
+    .event-card:hover { border-color:rgba(200,169,110,0.3); transform:translateY(-3px); }
+    .event-icon { font-size:2rem; margin-bottom:12px; }
+    .event-title { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:600; color:var(--cream); margin-bottom:8px; }
+    .event-desc { font-size:0.84rem; color:var(--cream2); line-height:1.65; }
+    .catering-banner {
+      margin-top:28px; padding:24px;
+      background:linear-gradient(135deg, rgba(200,169,110,0.1), rgba(122,140,82,0.07));
+      border:1px solid rgba(200,169,110,0.25); border-radius:16px;
+    }
+
+    /* ══════════════════════════════════════════
+       VIEW: CONTACT
+    ══════════════════════════════════════════ */
+    .contact-view { padding:40px 20px; max-width:900px; margin:0 auto; }
+    .contact-grid { display:grid; gap:14px; margin-bottom:32px; }
+    @media(min-width:640px) { .contact-grid { grid-template-columns:repeat(3,1fr); } }
+    .contact-card {
+      padding:24px 20px; border-radius:16px;
+      background:var(--bg2); border:1px solid var(--border);
+      text-align:center;
+    }
+    .contact-icon { font-size:1.8rem; margin-bottom:10px; }
+    .contact-label { font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--cream3); margin-bottom:6px; }
+    .contact-val { font-size:0.95rem; font-weight:500; color:var(--cream); }
+    .contact-val a { color:var(--gold2); }
+    .hours-card {
+      background:var(--bg2); border:1px solid var(--border);
+      border-radius:16px; padding:24px; margin-bottom:24px;
+    }
+    .hours-row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 0; border-bottom:1px solid var(--border);
+      font-size:0.9rem;
+    }
+    .hours-row:last-child { border-bottom:none; }
+    .hours-day { color:var(--cream2); }
+    .hours-time { color:var(--cream); font-weight:500; }
+    .hours-closed { color:var(--cream3); text-decoration:line-through; }
+    .hours-today { color:var(--olive2); font-weight:600; }
+    .map-btn-wrapper {
+      border-radius:16px; overflow:hidden;
+      background:var(--bg2); border:1px solid var(--border);
+      padding:28px; text-align:center;
+    }
+
+    /* ══════════════════════════════════════════
+       MODALS (COOKIE, LEGAL)
+    ══════════════════════════════════════════ */
+    .modal-overlay {
+      position:fixed; inset:0; z-index:1100;
+      background:rgba(0,0,0,0.85);
+      display:none; align-items:center; justify-content:center; padding:20px;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal-box {
+      background:var(--bg2); border:1px solid var(--border2);
+      border-radius:20px; padding:28px 24px;
+      max-width:520px; width:100%; max-height:85dvh; overflow-y:auto;
+      animation:fadeUp 0.3s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .modal-title { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--cream); margin-bottom:8px; }
+    .modal-meta { font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream3); margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    .modal-body h4 { font-size:0.88rem; font-weight:600; color:var(--cream); margin-bottom:6px; margin-top:18px; }
+    .modal-body p { font-size:0.84rem; color:var(--cream2); line-height:1.7; }
+    .modal-footer { margin-top:24px; padding-top:16px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; }
+
+    /* Cookie toggle switch */
+    .cookie-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border); margin-bottom:10px;
+    }
+    .cookie-row-info h5 { font-size:0.88rem; font-weight:600; color:var(--cream); }
+    .cookie-row-info p { font-size:0.75rem; color:var(--cream3); margin-top:2px; }
+    .switch {
+      position:relative; width:44px; height:24px; flex-shrink:0;
+    }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider {
+      position:absolute; inset:0; border-radius:12px;
+      background:var(--bg4); border:1px solid var(--border2);
+      cursor:pointer; transition:all 0.3s;
+    }
+    .slider::before {
+      content:''; position:absolute; top:3px; left:3px;
+      width:16px; height:16px; border-radius:50%;
+      background:#666; transition:all 0.3s;
+    }
+    input:checked + .slider { background:var(--olive); border-color:var(--olive); }
+    input:checked + .slider::before { transform:translateX(20px); background:#fff; }
+    input:disabled + .slider { opacity:0.5; cursor:default; }
+
+    /* Cookie Banner */
+    #cookieBanner {
+      position:fixed; bottom:0; left:0; right:0; z-index:1050;
+      background:var(--bg2); border-top:1px solid var(--border2);
+      padding:20px 20px calc(20px + var(--safe-bottom));
+      transform:translateY(100%); transition:transform 0.4s ease;
+    }
+    #cookieBanner.show { transform:translateY(0); }
+    .cookie-banner-text { font-size:0.84rem; color:var(--cream2); line-height:1.6; margin-bottom:16px; }
+    .cookie-banner-btns { display:flex; gap:10px; flex-wrap:wrap; }
+    .cb-btn-accept { flex:1; padding:13px; border-radius:10px; background:var(--red); color:#fff; font-size:0.85rem; font-weight:600; border:none; min-height:48px; }
+    .cb-btn-reject { padding:13px 18px; border-radius:10px; background:var(--bg3); color:var(--cream2); font-size:0.85rem; font-weight:500; border:1px solid var(--border2); min-height:48px; }
+    .cb-btn-settings { padding:13px 18px; border-radius:10px; background:transparent; color:var(--gold2); font-size:0.85rem; border:1px solid rgba(200,169,110,0.3); min-height:48px; }
+
+    /* ══════════════════════════════════════════
+       GALLERY / MEDIA SECTIONS
+    ══════════════════════════════════════════ */
+    .gallery-swiper {
+      display:flex; gap:12px; padding:0 20px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .gallery-swiper::-webkit-scrollbar { display:none; }
+    .gallery-card {
+      flex-shrink:0; width:min(300px,75vw); height:220px;
+      border-radius:16px; overflow:hidden; position:relative;
+    }
+    .gallery-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+    .gallery-card:hover img { transform:scale(1.06); }
+
+    /* Bar video section */
+    .bar-section { padding:40px 20px; max-width:1100px; margin:0 auto; }
+    .bar-video-wrap {
+      border-radius:20px; overflow:hidden; position:relative;
+      aspect-ratio:4/5; max-height:600px;
+    }
+    @media(min-width:768px) { .bar-video-wrap { aspect-ratio:16/9; max-height:none; } }
+    .bar-video-wrap video { width:100%; height:100%; object-fit:cover; }
+    .bar-video-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top,rgba(10,10,10,0.92) 0%,transparent 55%);
+    }
+    .bar-video-content {
+      position:absolute; bottom:0; left:0; right:0; padding:28px 24px;
+    }
+    .bar-price-tag {
+      position:absolute; top:16px; right:16px;
+      background:rgba(22,22,22,0.85); backdrop-filter:blur(12px);
+      border:1px solid var(--border2); border-radius:12px; padding:10px 14px;
+    }
+    .bar-price-tag-label { font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); }
+    .bar-price-tag-val { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:700; color:var(--cream); }
+
+    /* ══════════════════════════════════════════
+       MISC
+    ══════════════════════════════════════════ */
+    .section-pad { padding:52px 20px; }
+    .max-c { max-width:1100px; margin:0 auto; }
+    .green-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--olive2); margin-right:6px; animation:blink 2s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* Page transitions */
+    .view-hidden { display:none !important; }
+
+    /* Toast */
+    #toast {
+      position:fixed; bottom:calc(100px + var(--safe-bottom)); left:50%;
+      transform:translateX(-50%) translateY(30px);
+      background:var(--bg3); border:1px solid var(--border2);
+      border-radius:14px; padding:14px 20px;
+      font-size:0.88rem; color:var(--cream);
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+      opacity:0; transition:all 0.35s;
+      pointer-events:none; z-index:800; white-space:nowrap;
+    }
+    #toast.show {
+      opacity:1; transform:translateX(-50%) translateY(0);
+    }
+
+    /* Scroll to top */
+    #scrollTop {
+      position:fixed; bottom:calc(90px + var(--safe-bottom)); right:16px; z-index:600;
+      width:44px; height:44px; border-radius:12px;
+      background:var(--bg3); border:1px solid var(--border2);
+      display:flex; align-items:center; justify-content:center; color:var(--cream2);
+      opacity:0; pointer-events:none; transition:all 0.3s;
+    }
+    #scrollTop.show { opacity:1; pointer-events:all; }
+
+    /* Reveal animations */
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.revealed { opacity:1; transform:translateY(0); }
+
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ NAVIGATION ══════ -->
+<header id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="navigate('home');return false;">
+      <div class="nav-logo-img">
+        <img src="./assets/WhatsApp Image 2026-06-08 at 1.18.15.jpeg" alt="La Vita Logo" />
+      </div>
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">La Vita</div>
+        <div class="nav-logo-sub">Pizzeria · GMH</div>
+      </div>
+    </a>
+
+    <nav class="nav-links-desktop" aria-label="Hauptnavigation">
+      <a class="nav-link-d" data-view="home" href="#" onclick="navigate('home');return false;">Home</a>
+      <a class="nav-link-d" data-view="menu" href="#" onclick="navigate('menu');return false;">Speisekarte</a>
+      <a class="nav-link-d" data-view="delivery" href="#" onclick="navigate('delivery');return false;">Bestellen</a>
+      <a class="nav-link-d" data-view="events" href="#" onclick="navigate('events');return false;">Feiern</a>
+      <a class="nav-link-d" data-view="reservation" href="#" onclick="navigate('reservation');return false;">Reservieren</a>
+      <a class="nav-link-d" data-view="contact" href="#" onclick="navigate('contact');return false;">Kontakt</a>
+      <a class="nav-cta-d" href="#" onclick="navigate('reservation');return false;">Tisch reservieren</a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="nav-cart-btn" onclick="openCart()" aria-label="Warenkorb">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleDrawer()" aria-label="Menü">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ MOBILE DRAWER ══════ -->
+<div id="mobileDrawer">
+  <div id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <div id="drawerPanel">
+    <a href="#" class="drawer-link" data-view="home" onclick="navigate('home');closeDrawer();return false;">
+      <span class="dl-icon">🏠</span> Home
+    </a>
+    <a href="#" class="drawer-link" data-view="menu" onclick="navigate('menu');closeDrawer();return false;">
+      <span class="dl-icon">🍕</span> Speisekarte
+    </a>
+    <a href="#" class="drawer-link" data-view="delivery" onclick="navigate('delivery');closeDrawer();return false;">
+      <span class="dl-icon">🛵</span> Online bestellen
+    </a>
+    <a href="#" class="drawer-link" data-view="events" onclick="navigate('events');closeDrawer();return false;">
+      <span class="dl-icon">🎉</span> Feiern & Events
+    </a>
+    <a href="#" class="drawer-link" data-view="reservation" onclick="navigate('reservation');closeDrawer();return false;">
+      <span class="dl-icon">📅</span> Tisch reservieren
+    </a>
+    <a href="#" class="drawer-link" data-view="contact" onclick="navigate('contact');closeDrawer();return false;">
+      <span class="dl-icon">📍</span> Kontakt & Anfahrt
+    </a>
+    <div class="spacer"></div>
+    <a href="tel:+495401404408" class="drawer-cta">📞 05401 40 40 8</a>
+    <a href="tel:+495401404408" class="drawer-phone">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      Jetzt anrufen – kein Warten
+    </a>
+  </div>
+</div>
+
+<!-- ══════ MAIN CONTENT ══════ -->
+<main class="page-content" id="mainContent">
+
+  <!-- ══════════════════════════════════════ VIEW: HOME ══ -->
+  <div class="view active" id="view-home">
+
+    <!-- HERO -->
+    <section class="hero" style="padding-top:0;">
+      <video id="heroVideo"
+        autoplay muted loop playsinline
+        webkit-playsinline
+        x5-video-player-type="h5"
+        poster="./assets/alles.jpeg">
+        <source src="./assets/pizza zubereitung.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-line"></span>
+          <span class="hero-eyebrow-text">Seit 1990 · Georgsmarienhütte</span>
+        </div>
+        <h1 class="hero-title">
+          Pizzeria
+          <span class="hero-title-gold">La Vita</span>
+        </h1>
+        <p class="hero-sub">„Komm als Gast, geh als Freund"</p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val">30+</div>
+            <div class="hero-stat-lbl">Jahre Erfahrung</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.12);align-self:stretch;margin:4px 0;"></div>
+          <div>
+            <div class="hero-stat-val">60+</div>
+            <div class="hero-stat-lbl">Gerichte</div>
+          </div>
+          <div style="width:1px;background:rgba(255,255,255,0.12);align-self:stretch;margin:4px 0;"></div>
+          <div>
+            <div class="hero-stat-val" style="color:var(--gold);">★ 4.8</div>
+            <div class="hero-stat-lbl">Google</div>
+          </div>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-red" onclick="navigate('reservation')">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Tisch reservieren
+          </button>
+          <button class="btn-outline" onclick="navigate('delivery')">
+            🛵 Jetzt bestellen
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-cta" onclick="navigate('menu')">
+        <span>Entdecken</span>
+        <svg width="18" height="18" fill="none" stroke="var(--gold)" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <div class="trust-strip">
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(184,58,43,0.15);">🍅</div>
+        <div><div class="trust-title">Täglich frisch</div><div class="trust-sub">Handgemachter Teig</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(122,140,82,0.15);">🛵</div>
+        <div><div class="trust-title">Pizzaflitzer</div><div class="trust-sub">30–45 Min Lieferung</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(200,169,110,0.1);">👨‍👩‍👧</div>
+        <div><div class="trust-title">Familienrestaurant</div><div class="trust-sub">Herzliche Atmosphäre</div></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon" style="background:rgba(184,58,43,0.15);">✅</div>
+        <div><div class="trust-title">Qualitätsgarantie</div><div class="trust-sub">Echte Rezepte</div></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+      <div class="about-grid">
+        <div>
+          <div class="section-eyebrow">
+            <div class="eyebrow-line"></div>
+            <span class="eyebrow-text">Unsere Geschichte</span>
+          </div>
+          <h2 class="section-title" style="margin-bottom:20px;">Benvenuti<br />bei <span style="color:var(--red2)">La Vita</span></h2>
+          <p style="font-size:0.9rem;color:var(--cream2);line-height:1.8;margin-bottom:16px;">
+            Seit über 30 Jahren bringen wir den Geschmack Italiens nach Georgsmarienhütte. Mit echten Familienrezepten, handgemachtem Teig und frischesten Zutaten schaffen wir jeden Tag ein authentisches Erlebnis.
+          </p>
+          <p style="font-size:0.9rem;color:var(--cream2);line-height:1.8;margin-bottom:28px;">
+            Ob geselliges Mittagessen, romantisches Abendessen oder ein großes Familienfest – bei La Vita fühlt sich jeder willkommen. Unsere Sonnenterrasse lädt in den wärmeren Monaten zum Verweilen ein.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn-red" onclick="navigate('menu')">Zur Speisekarte</button>
+            <button class="btn-outline" onclick="navigate('reservation')">Reservieren</button>
+          </div>
+        </div>
+        <div class="about-img-grid reveal">
+          <div class="about-img-main">
+            <img src="./assets/alles.jpeg" alt="Gerichte La Vita" loading="lazy" />
+          </div>
+          <div class="about-img-side">
+            <div class="about-img-sm">
+              <img src="./assets/alles1.jpeg" alt="Antipasti La Vita" loading="lazy" />
+            </div>
+            <div class="about-review-card">
+              <div class="stars">★★★★★</div>
+              <p style="font-size:0.8rem;color:var(--cream2);font-style:italic;margin-top:8px;line-height:1.5;">"Das beste Italiano in ganz GMH!"</p>
+              <p style="font-size:0.72rem;color:var(--cream3);margin-top:6px;">— Google Review, 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SWIPER -->
+    <section style="padding:20px 0 40px;">
+      <div style="padding:0 20px;margin-bottom:20px;" class="max-c">
+        <div class="section-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Galerie</span>
+        </div>
+        <h2 class="section-title" style="font-size:1.9rem;">Aus unserer Küche</h2>
+      </div>
+      <div class="gallery-swiper">
+        <div class="gallery-card"><img src="./assets/championspizza.jpeg" alt="Champions Pizza" loading="lazy" /></div>
+        <div class="gallery-card"><img src="./assets/bolognese.jpeg" alt="Spaghetti Bolognese" loading="lazy" /></div>
+        <div class="gallery-card"><img src="./assets/pasta grün.jpeg" alt="Pesto Pasta" loading="lazy" /></div>
+        <div class="gallery-card"><img src="./assets/Pasta rot.jpeg" alt="Arrabbiata" loading="lazy" /></div>
+        <div class="gallery-card"><img src="./assets/hänchensalat.jpeg" alt="Hähnchensalat" loading="lazy" /></div>
+        <div class="gallery-card"><img src="./assets/alles1.jpeg" alt="Diverses" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- BAR / BIERGARTEN VIDEO -->
+    <section class="bar-section reveal">
+      <div class="section-eyebrow" style="margin-bottom:10px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Biergarten & Bar</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom:24px;font-size:clamp(1.9rem,6vw,3rem);">Sonnenterrasse &<br />Frisches Fass</h2>
+      <div class="bar-video-wrap">
+        <video autoplay muted loop playsinline webkit-playsinline>
+          <source src="./assets/bier.mp4" type="video/mp4" />
+        </video>
+        <div class="bar-video-overlay"></div>
+        <div class="bar-price-tag">
+          <div class="bar-price-tag-label">Fass-Bier</div>
+          <div class="bar-price-tag-val">0,5 l · € 3,80</div>
+        </div>
+        <div class="bar-video-content">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="green-dot"></span>
+            <span style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--olive2);">Outdoor Bereich</span>
+          </div>
+          <h3 class="serif" style="font-size:1.6rem;font-weight:600;color:var(--cream);margin-bottom:6px;">Biergarten & Terrasse</h3>
+          <p style="font-size:0.84rem;color:rgba(242,235,224,0.72);line-height:1.6;max-width:400px;">Entspannen auf unserer Sonnenterrasse – kühles Bier vom Fass, edle Weine und hausgemachte Limonaden.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="testimonials-inner">
+        <div style="text-align:center;margin-bottom:32px;" class="reveal">
+          <h2 class="section-title" style="font-size:clamp(2rem,6vw,3.2rem);">Gästestimmen</h2>
+          <div style="color:var(--gold);font-size:1.2rem;letter-spacing:4px;margin:10px 0 4px;">★★★★★</div>
+          <p style="font-size:0.8rem;color:var(--cream3);">500+ Bewertungen · Ø 4.8 auf Google</p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Die beste Pizza in ganz GMH! Die Champions Pizza ist unglaublich – knuspriger Teig, frische Zutaten. Man schmeckt die Leidenschaft bei jedem Bissen."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:rgba(122,140,82,0.35);">M</div>
+              <div><div class="author-name">Maria K.</div><div class="author-meta">Stammgast seit 5 Jahren</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Pizzaflitzer ist top – Pizza kam in 35 Minuten heiß an. Die Penne Pesto Burrata ist ein absolutes Highlight. Sehr empfehlenswert!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:rgba(184,58,43,0.25);">T</div>
+              <div><div class="author-name">Thomas B.</div><div class="author-meta">Google Review · 2025</div></div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Unsere Geburtstagsfeier war perfekt! Das Team war herzlich, das Essen außergewöhnlich gut und die Terrasse ein Traum. Danke La Vita!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:rgba(200,169,110,0.2);">S</div>
+              <div><div class="author-name">Sandra H.</div><div class="author-meta">Tripadvisor · 2025</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section style="padding:50px 20px;background:var(--bg2);border-top:1px solid var(--border);">
+      <div style="max-width:600px;margin:0 auto;text-align:center;">
+        <h2 class="section-title" style="font-size:clamp(2rem,7vw,3.4rem);margin-bottom:14px;">Hungrig?<br /><span style="color:var(--gold);">Wir liefern.</span></h2>
+        <p style="color:var(--cream2);font-size:0.9rem;margin-bottom:28px;line-height:1.7;">Bestellen Sie jetzt online oder rufen Sie uns direkt an. Warm, frisch, pünktlich.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn-red" onclick="navigate('delivery')">🛵 Jetzt bestellen</button>
+          <a href="tel:+495401404408" class="btn-outline">📞 05401 40 40 8</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL FOOTER -->
+    <footer style="padding:28px 20px calc(28px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:1100px;margin:0 auto;">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream2);">Pizzeria La Vita · GMH</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <button onclick="openModal('impressumModal')" style="font-size:0.78rem;color:var(--cream3);background:none;border:none;padding:0;">Impressum</button>
+            <button onclick="openModal('datenschutzModal')" style="font-size:0.78rem;color:var(--cream3);background:none;border:none;padding:0;">Datenschutz</button>
+            <button onclick="openCookieSettings()" style="font-size:0.78rem;color:var(--cream3);background:none;border:none;padding:0;">Cookie-Einstellungen</button>
+          </div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita – Alle Rechte vorbehalten · Glückaufstraße 6, 49124 Georgsmarienhütte</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════ VIEW: MENU ══ -->
+  <div class="view" id="view-menu">
+    <div style="padding:40px 0 0;">
+      <div style="padding:0 20px;margin-bottom:28px;" class="max-c">
+        <div class="section-eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">Unsere Küche</span>
+        </div>
+        <h1 class="section-title">Speisekarte</h1>
+        <p style="color:var(--cream2);font-size:0.9rem;margin-top:10px;">Authentische Rezepte · Täglich frisch · Mit Herz gemacht</p>
+      </div>
+
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-cat="pizza" onclick="switchMenuCat('pizza')">🍕 Pizza</button>
+        <button class="menu-tab" data-cat="pasta" onclick="switchMenuCat('pasta')">🍝 Pasta</button>
+        <button class="menu-tab" data-cat="salads" onclick="switchMenuCat('salads')">🥗 Salate</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"><!-- filled by JS --></div>
+    </div>
+
+    <div style="padding:40px 20px;text-align:center;">
+      <button class="btn-red" onclick="navigate('delivery')">🛵 Jetzt bestellen</button>
+    </div>
+
+    <!-- footer same -->
+    <footer style="padding:28px 20px calc(28px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita</span>
+        <div style="display:flex;gap:14px;">
+          <button onclick="openModal('impressumModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Impressum</button>
+          <button onclick="openModal('datenschutzModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════ VIEW: DELIVERY ══ -->
+  <div class="view" id="view-delivery">
+    <div class="order-view">
+      <div class="section-eyebrow" style="margin-bottom:8px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Pizzaflitzer</span>
+      </div>
+      <h1 class="section-title" style="margin-bottom:24px;">Online<br />bestellen</h1>
+
+      <div class="order-info-banner reveal">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream3);margin-bottom:4px;">Lieferzeit</div>
+            <div style="font-size:0.92rem;font-weight:600;color:var(--cream);">⏱ 30–45 Minuten</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div>
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream3);margin-bottom:4px;">Mindestbestellung</div>
+            <div style="font-size:0.92rem;font-weight:600;color:var(--cream);">€ 10,00</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div>
+            <div style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cream3);margin-bottom:4px;">Liefergebühr</div>
+            <div style="font-size:0.92rem;font-weight:600;color:var(--cream);">€ 2,50</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category filter in order view -->
+      <div class="menu-tabs" style="padding:0;margin-bottom:24px;" id="orderMenuTabs">
+        <button class="menu-tab active" data-cat="pizza" onclick="switchOrderCat('pizza')">🍕 Pizza</button>
+        <button class="menu-tab" data-cat="pasta" onclick="switchOrderCat('pasta')">🍝 Pasta</button>
+        <button class="menu-tab" data-cat="salads" onclick="switchOrderCat('salads')">🥗 Salate</button>
+      </div>
+
+      <div class="order-item-list" id="orderItemList"><!-- filled by JS --></div>
+    </div>
+
+    <footer style="padding:28px 20px calc(100px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:800px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita</span>
+        <div style="display:flex;gap:14px;">
+          <button onclick="openModal('impressumModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Impressum</button>
+          <button onclick="openModal('datenschutzModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════ VIEW: RESERVATION ══ -->
+  <div class="view" id="view-reservation">
+    <div class="res-view">
+      <div class="section-eyebrow" style="margin-bottom:8px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Tischreservierung</span>
+      </div>
+      <h1 class="section-title" style="margin-bottom:24px;">Ihren Tisch<br /><span style="color:var(--red2);">reservieren</span></h1>
+
+      <!-- PHONE BANNER -->
+      <a href="tel:+495401404408" class="res-phone-banner" style="display:flex;text-decoration:none;">
+        <div class="res-phone-icon">👉</div>
+        <div>
+          <div class="res-phone-label">Direkt reservieren per Telefon</div>
+          <div class="res-phone-num">05401 40 40 8</div>
+          <div style="font-size:0.72rem;color:var(--cream3);margin-top:4px;">Mo–Sa 11:30–22:00 · So 12:00–21:30</div>
+        </div>
+      </a>
+
+      <!-- SUCCESS STATE -->
+      <div id="resSuccess">
+        <div class="success-circle">✓</div>
+        <h2 class="serif" style="font-size:1.8rem;font-weight:600;color:var(--cream);margin-bottom:8px;">Reservierung bestätigt!</h2>
+        <p style="color:var(--cream2);font-size:0.9rem;line-height:1.6;margin-bottom:6px;">Vielen Dank, <strong id="resSuccessName" style="color:var(--gold2);"></strong>!</p>
+        <p style="color:var(--cream2);font-size:0.85rem;text-align:center;line-height:1.7;max-width:320px;margin-bottom:16px;">Ihre Reservierung für <strong id="resSuccessGuests" style="color:var(--cream);"></strong> am <strong id="resSuccessDate" style="color:var(--cream);"></strong> um <strong id="resSuccessTime" style="color:var(--cream);"></strong> wurde entgegengenommen.</p>
+        <div class="res-code" id="resSuccessCode"></div>
+        <p style="font-size:0.78rem;color:var(--cream3);margin-bottom:24px;">Bestätigung folgt per E-Mail · Fragen: <a href="tel:+495401404408" style="color:var(--gold2);">05401 40 40 8</a></p>
+        <button class="btn-red" onclick="resetResForm()">Neue Reservierung</button>
+      </div>
+
+      <!-- FORM -->
+      <div class="res-form-card" id="resFormCard">
+        <form id="resForm" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div>
+              <label class="field-label">Vollständiger Name *</label>
+              <input type="text" id="resName" class="field-input" placeholder="Max Mustermann" required />
+              <div class="field-error" id="resNameErr">Bitte Namen eingeben</div>
+            </div>
+            <div>
+              <label class="field-label">Telefon *</label>
+              <input type="tel" id="resPhone" class="field-input" placeholder="+49 123…" required />
+              <div class="field-error" id="resPhoneErr">Bitte Telefon eingeben</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label class="field-label">E-Mail *</label>
+            <input type="email" id="resEmail" class="field-input" placeholder="max@example.de" required />
+            <div class="field-error" id="resEmailErr">Bitte gültige E-Mail eingeben</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+            <div>
+              <label class="field-label">Datum *</label>
+              <input type="date" id="resDate" class="field-input" required />
+              <div class="field-error" id="resDateErr">Bitte Datum wählen</div>
+            </div>
+            <div>
+              <label class="field-label">Uhrzeit *</label>
+              <select id="resTime" class="field-input" required>
+                <option value="" disabled selected>Wählen</option>
+                <option>11:30 Uhr</option><option>12:00 Uhr</option><option>12:30 Uhr</option>
+                <option>13:00 Uhr</option><option>13:30 Uhr</option>
+                <option>17:00 Uhr</option><option>17:30 Uhr</option><option>18:00 Uhr</option>
+                <option>18:30 Uhr</option><option>19:00 Uhr</option><option>19:30 Uhr</option>
+                <option>20:00 Uhr</option><option>20:30 Uhr</option><option>21:00 Uhr</option>
+              </select>
+              <div class="field-error" id="resTimeErr">Bitte Uhrzeit wählen</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label class="field-label">Anzahl Gäste *</label>
+            <div class="guest-stepper">
+              <button type="button" class="step-btn" onclick="changeGuests(-1)">−</button>
+              <div class="step-display" id="guestDisplay">2 Personen</div>
+              <input type="hidden" id="resGuests" value="2" />
+              <button type="button" class="step-btn" onclick="changeGuests(1)">+</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <label class="field-label">Besondere Wünsche (optional)</label>
+            <textarea id="resMsg" class="field-input" rows="3" placeholder="Allergien, Anlass, Sonderwünsche…" style="resize:vertical;"></textarea>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;">
+            <input type="checkbox" id="resPrivacy" style="width:20px;height:20px;margin-top:2px;accent-color:var(--olive);flex-shrink:0;" required />
+            <label for="resPrivacy" style="font-size:0.82rem;color:var(--cream2);line-height:1.6;cursor:pointer;">
+              Ich stimme der Verarbeitung meiner Daten gemäß der <button type="button" onclick="openModal('datenschutzModal')" style="color:var(--gold2);background:none;border:none;text-decoration:underline;cursor:pointer;">Datenschutzerklärung</button> zu. *
+            </label>
+          </div>
+
+          <button type="submit" class="btn-red" style="width:100%;font-size:0.95rem;" id="resSubmitBtn" onclick="submitRes(event)">
+            <svg id="resSpinner" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="resBtnLabel">Verbindlich reservieren</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer style="padding:28px 20px calc(28px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:680px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita</span>
+        <div style="display:flex;gap:14px;">
+          <button onclick="openModal('impressumModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Impressum</button>
+          <button onclick="openModal('datenschutzModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════ VIEW: EVENTS ══ -->
+  <div class="view" id="view-events">
+    <div class="events-view">
+      <div class="section-eyebrow" style="margin-bottom:8px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Besondere Anlässe</span>
+      </div>
+      <h1 class="section-title" style="margin-bottom:28px;">Feiern<br />bei La Vita</h1>
+
+      <div class="events-hero-img reveal">
+        <img src="./assets/alles1.jpeg" alt="Events bei La Vita" loading="lazy" />
+        <div class="events-hero-overlay">
+          <p class="serif" style="font-size:1.3rem;font-style:italic;color:rgba(242,235,224,0.9);">"Bei La Vita wird jedes Essen zum Fest"</p>
+        </div>
+      </div>
+
+      <p style="color:var(--cream2);font-size:0.9rem;line-height:1.8;margin-bottom:28px;">Bei Pizzeria La Vita dreht sich alles um Gemeinschaft und Genuss. Unser Restaurant bietet den perfekten Rahmen für jede Feier – von der intimen Familienfeier bis zur großen Firmenveranstaltung.</p>
+
+      <div class="events-grid">
+        <div class="event-card reveal">
+          <div class="event-icon">🎂</div>
+          <div class="event-title">Geburtstage</div>
+          <div class="event-desc">Feiern Sie Ihren Ehrentag mit Familie und Freunden. Wir sorgen für Dekoration, Menü und unvergessliche Erinnerungen.</div>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">👨‍👩‍👧‍👦</div>
+          <div class="event-title">Familienfeiern</div>
+          <div class="event-desc">Taufen, Kommunionen, Jubiläen – wir schaffen den richtigen Rahmen für Ihre Familienmomente bis 60 Gäste.</div>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">💼</div>
+          <div class="event-title">Firmenevents</div>
+          <div class="event-desc">Teamessen, Weihnachtsfeiern oder Geschäftsessen – professionell und herzlich zugleich. Exklusiver Bereich buchbar.</div>
+        </div>
+        <div class="event-card reveal">
+          <div class="event-icon">🥂</div>
+          <div class="event-title">Partys & Feste</div>
+          <div class="event-desc">Von der spontanen Party bis zur geplanten Gala – La Vita macht jede Feier mit individuellen Catering-Paketen unvergesslich.</div>
+        </div>
+      </div>
+
+      <div class="catering-banner reveal">
+        <h3 class="serif" style="font-size:1.3rem;font-weight:600;color:var(--gold2);margin-bottom:8px;">Individuelle Catering-Pakete</h3>
+        <p style="font-size:0.86rem;color:var(--cream2);line-height:1.7;margin-bottom:20px;">Wir erstellen gerne ein maßgeschneidertes Menü für Ihre Veranstaltung – vom Finger-Food-Buffet bis zum mehrgängigen Gourmet-Dinner.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="tel:+495401404408" class="btn-gold">📞 Veranstaltung anfragen</a>
+          <button class="btn-outline" onclick="navigate('reservation')">Tisch reservieren</button>
+        </div>
+      </div>
+    </div>
+
+    <footer style="padding:28px 20px calc(28px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita</span>
+        <div style="display:flex;gap:14px;">
+          <button onclick="openModal('impressumModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Impressum</button>
+          <button onclick="openModal('datenschutzModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ══════════════════════════════════════ VIEW: CONTACT ══ -->
+  <div class="view" id="view-contact">
+    <div class="contact-view">
+      <div class="section-eyebrow" style="margin-bottom:8px;">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Besuchen Sie uns</span>
+      </div>
+      <h1 class="section-title" style="margin-bottom:28px;">Kontakt &<br />Anfahrt</h1>
+
+      <div class="contact-grid reveal">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Adresse</div>
+          <div class="contact-val">Glückaufstraße 6<br />49124 Georgsmarienhütte</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div class="contact-label">Telefon</div>
+          <div class="contact-val"><a href="tel:+495401404408">05401 40 40 8</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-label">E-Mail</div>
+          <div class="contact-val"><a href="mailto:info@lavita-restaurant.de" style="font-size:0.82rem;">info@lavita-restaurant.de</a></div>
+        </div>
+      </div>
+
+      <div class="hours-card reveal">
+        <h3 class="serif" style="font-size:1.3rem;font-weight:600;color:var(--cream);margin-bottom:16px;">Öffnungszeiten</h3>
+        <div class="hours-row"><span class="hours-day">Montag</span><span class="hours-time">11:30 – 22:00</span></div>
+        <div class="hours-row"><span class="hours-day">Dienstag</span><span class="hours-time">11:30 – 22:00</span></div>
+        <div class="hours-row"><span class="hours-day">Mittwoch</span><span class="hours-closed">Ruhetag</span></div>
+        <div class="hours-row"><span class="hours-day">Donnerstag</span><span class="hours-time">11:30 – 22:00</span></div>
+        <div class="hours-row"><span class="hours-day">Freitag</span><span class="hours-time">11:30 – 22:30</span></div>
+        <div class="hours-row"><span class="hours-day">Samstag</span><span class="hours-time">12:00 – 22:30</span></div>
+        <div class="hours-row"><span class="hours-day">Sonntag</span><span class="hours-time">12:00 – 21:30</span></div>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:6px;">
+          <span class="green-dot"></span>
+          <span style="font-size:0.8rem;color:var(--olive2);font-weight:500;" id="openStatus">Heute geöffnet</span>
+        </div>
+      </div>
+
+      <div class="map-btn-wrapper reveal">
+        <div style="font-size:2rem;margin-bottom:12px;">🗺️</div>
+        <h3 class="serif" style="font-size:1.3rem;font-weight:600;color:var(--cream);margin-bottom:8px;">Route planen</h3>
+        <p style="font-size:0.84rem;color:var(--cream2);margin-bottom:18px;">Glückaufstraße 6 · 49124 Georgsmarienhütte · Niedersachsen</p>
+        <a href="https://maps.google.com/?q=Glückaufstraße+6,+49124+Georgsmarienhütte" target="_blank" rel="noopener" class="btn-outline">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          In Google Maps öffnen
+        </a>
+      </div>
+    </div>
+
+    <footer style="padding:28px 20px calc(28px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);">
+      <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.75rem;color:var(--cream3);">© 2025 Pizzeria La Vita</span>
+        <div style="display:flex;gap:14px;">
+          <button onclick="openModal('impressumModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Impressum</button>
+          <button onclick="openModal('datenschutzModal')" style="font-size:0.75rem;color:var(--cream3);background:none;border:none;">Datenschutz</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</main>
+
+<!-- ══════ FLOATING CART ══════ -->
+<div id="floatingCart" onclick="openCart()" role="button" aria-label="Warenkorb öffnen">
+  <div class="fcart-left">
+    <div class="fcart-count" id="fcartCount">0</div>
+    <div class="fcart-label">Warenkorb ansehen</div>
+  </div>
+  <div class="fcart-total" id="fcartTotal">€ 0,00</div>
+</div>
+
+<!-- ══════ CART DRAWER ══════ -->
+<div id="cartDrawer">
+  <div id="cartBackdrop" onclick="closeCart()"></div>
+  <div id="cartPanel">
+    <div class="cart-handle"></div>
+    <div class="cart-header">
+      <span class="cart-title">Warenkorb</span>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">🛒</div>
+        <p style="font-size:0.88rem;color:var(--cream3);">Ihr Warenkorb ist leer</p>
+        <button class="btn-ghost" style="margin-top:16px;" onclick="closeCart();navigate('delivery');">Jetzt bestellen</button>
+      </div>
+
+      <div id="cartItems" style="display:none;">
+        <div id="cartLineItems"></div>
+
+        <div class="cart-delivery-form" id="cartDeliveryForm">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--cream);margin-bottom:14px;padding-top:16px;border-top:1px solid var(--border);">Lieferart</div>
+          <div class="type-toggle">
+            <div class="type-btn active" id="typeDelivery" onclick="setOrderType('delivery')">🛵 Lieferung</div>
+            <div class="type-btn" id="typePickup" onclick="setOrderType('pickup')">🏠 Abholung</div>
+          </div>
+
+          <div id="deliveryFields">
+            <div style="margin-bottom:14px;">
+              <label class="field-label">Lieferadresse *</label>
+              <input type="text" id="cartAddress" class="field-input" placeholder="Straße, Hausnummer" />
+            </div>
+            <div style="margin-bottom:14px;">
+              <label class="field-label">PLZ & Ort</label>
+              <input type="text" id="cartCity" class="field-input" placeholder="49124 Georgsmarienhütte" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label class="field-label">Telefon *</label>
+            <input type="tel" id="cartPhone" class="field-input" placeholder="+49 123 456789" />
+          </div>
+          <div style="margin-bottom:6px;">
+            <label class="field-label">Anmerkungen</label>
+            <textarea id="cartNote" class="field-input" rows="2" placeholder="z.B. ohne Zwiebeln, Klingel 3. OG…" style="resize:none;"></textarea>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div id="orderSuccess">
+          <div class="success-circle">🎉</div>
+          <h3 class="serif" style="font-size:1.5rem;font-weight:600;color:var(--cream);margin-bottom:8px;">Bestellung eingegangen!</h3>
+          <p style="font-size:0.86rem;color:var(--cream2);text-align:center;line-height:1.6;margin-bottom:12px;">Ihre Bestellung wird bearbeitet. Wir melden uns in Kürze zur Bestätigung.</p>
+          <div class="res-code" id="orderCode" style="margin:10px 0 16px;"></div>
+          <p style="font-size:0.78rem;color:var(--cream3);">Fragen? <a href="tel:+495401404408" style="color:var(--gold2);">05401 40 40 8</a></p>
+          <button class="btn-ghost" style="margin-top:16px;" onclick="closeCart();">Schließen</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div id="deliveryCostRow" class="cart-total-row" style="margin-bottom:4px;">
+        <span class="cart-total-lbl">Lieferkosten</span>
+        <span style="font-size:0.9rem;color:var(--cream2);" id="deliveryCostVal">€ 2,50</span>
+      </div>
+      <div class="cart-total-row">
+        <span class="cart-total-lbl">Gesamt</span>
+        <span class="cart-total-val" id="cartTotalDisplay">€ 0,00</span>
+      </div>
+      <div class="cart-min-note" id="cartMinNote"></div>
+      <button class="btn-red" style="width:100%;font-size:0.95rem;" id="checkoutBtn" onclick="submitOrder()">
+        Kostenpflichtig bestellen
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SCROLL TOP ══════ -->
+<button id="scrollTop" onclick="scrollToTop()" aria-label="Nach oben">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+</button>
+
+<!-- ══════ TOAST ══════ -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════ COOKIE BANNER ══════ -->
+<div id="cookieBanner" role="dialog" aria-label="Cookie-Einstellungen">
+  <div class="serif" style="font-size:1.1rem;font-weight:600;color:var(--gold2);margin-bottom:8px;">Datenschutz & Cookies</div>
+  <p class="cookie-banner-text">Wir verwenden Cookies, um Ihre Erfahrung zu verbessern. Notwendige Cookies sind immer aktiv. Optionale Cookies (Analyse, Marketing) werden nur mit Ihrer Zustimmung gesetzt. <button onclick="openModal('datenschutzModal')" style="color:var(--gold2);background:none;border:none;text-decoration:underline;cursor:pointer;">Datenschutzerklärung</button></p>
+  <div class="cookie-banner-btns">
+    <button class="cb-btn-settings" onclick="openCookieSettings()">Einstellungen</button>
+    <button class="cb-btn-reject" onclick="rejectCookies()">Ablehnen</button>
+    <button class="cb-btn-accept" onclick="acceptCookies()">Alle akzeptieren</button>
+  </div>
+</div>
+
+<!-- ══════ COOKIE SETTINGS MODAL ══════ -->
+<div class="modal-overlay" id="cookieSettingsModal" onclick="closeModalOnBackdrop(event,'cookieSettingsModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">Cookie-Einstellungen</div>
+    <p style="font-size:0.84rem;color:var(--cream2);margin-bottom:20px;">Wählen Sie, welche Cookies Sie akzeptieren möchten.</p>
+    <div class="cookie-row">
+      <div class="cookie-row-info"><h5>Notwendige Cookies</h5><p>Immer aktiv – für Grundfunktionen</p></div>
+      <label class="switch"><input type="checkbox" checked disabled /><span class="slider"></span></label>
+    </div>
+    <div class="cookie-row">
+      <div class="cookie-row-info"><h5>Statistik-Cookies</h5><p>Helfen uns, die Nutzung zu verstehen</p></div>
+      <label class="switch"><input type="checkbox" id="statCookie" /><span class="slider"></span></label>
+    </div>
+    <div class="cookie-row">
+      <div class="cookie-row-info"><h5>Marketing-Cookies</h5><p>Personalisierte Werbung</p></div>
+      <label class="switch"><input type="checkbox" id="marketCookie" /><span class="slider"></span></label>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px;">
+      <button class="btn-ghost" onclick="closeModal('cookieSettingsModal')">Abbrechen</button>
+      <button class="btn-red" onclick="saveCookieSettings()">Auswahl speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ IMPRESSUM MODAL ══════ -->
+<div class="modal-overlay" id="impressumModal" onclick="closeModalOnBackdrop(event,'impressumModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">Impressum</div>
+    <div class="modal-meta">Angaben gemäß § 5 TMG</div>
+    <div class="modal-body">
+      <h4>Betreiber</h4>
+      <p>Pizzeria La Vita<br />Glückaufstraße 6<br />49124 Georgsmarienhütte</p>
+      <h4>Kontakt</h4>
+      <p>Telefon: 05401 40 40 8<br />E-Mail: info@lavita-restaurant.de</p>
+      <h4>Verantwortlich für den Inhalt (§ 55 Abs. 2 RStV)</h4>
+      <p>Inhaber der Pizzeria La Vita, Glückaufstraße 6, 49124 Georgsmarienhütte</p>
+      <h4>Umsatzsteuer-ID</h4>
+      <p>Gemäß § 27a Umsatzsteuergesetz: auf Anfrage erhältlich</p>
+      <h4>Haftungsausschluss</h4>
+      <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für Inhalte externer Links. Für den Inhalt verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+      <h4>Online-Streitbeilegung</h4>
+      <p>Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: https://ec.europa.eu/consumers/odr</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-red" onclick="closeModal('impressumModal')">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ DATENSCHUTZ MODAL ══════ -->
+<div class="modal-overlay" id="datenschutzModal" onclick="closeModalOnBackdrop(event,'datenschutzModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-title">Datenschutzerklärung</div>
+    <div class="modal-meta">Stand: Januar 2025 · Gemäß DSGVO, BDSG & TMG</div>
+    <div class="modal-body">
+      <h4>1. Verantwortlicher</h4>
+      <p>Pizzeria La Vita, Glückaufstraße 6, 49124 Georgsmarienhütte<br />Tel: 05401 40 40 8 · E-Mail: info@lavita-restaurant.de</p>
+      <h4>2. Erhebung personenbezogener Daten</h4>
+      <p>Wir erheben personenbezogene Daten (Name, E-Mail, Telefon) nur, wenn Sie uns diese im Rahmen einer Reservierung oder Kontaktanfrage freiwillig mitteilen. Die Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.</p>
+      <h4>3. Cookies & Tracking</h4>
+      <p>Unsere Website verwendet technisch notwendige Cookies. Optionale Analyse- und Marketing-Cookies werden nur mit Ihrer ausdrücklichen Einwilligung gesetzt (Art. 6 Abs. 1 lit. a DSGVO).</p>
+      <h4>4. Ihre Rechte (DSGVO Art. 15–22)</h4>
+      <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Wenden Sie sich an: info@lavita-restaurant.de</p>
+      <h4>5. Speicherdauer</h4>
+      <p>Reservierungsdaten werden nach vollständiger Abwicklung und nach Ablauf der gesetzlichen Aufbewahrungsfristen gelöscht.</p>
+      <h4>6. Beschwerderecht</h4>
+      <p>Sie haben das Recht, sich bei der Landesbeauftragten für den Datenschutz Niedersachsen (LfD) zu beschweren: www.lfd.niedersachsen.de</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-red" onclick="closeModal('datenschutzModal')">Verstanden</button>
+      <button class="btn-ghost" onclick="closeModal('datenschutzModal');openCookieSettings();">Cookie-Einstellungen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ═══════════════════════════════════════
+// MENU DATA
+// ═══════════════════════════════════════
+const MENU = {
+  pizza: [
+    { id:'p1', name:'Champions Pizza', price:12.90, image:'./assets/championspizza.jpeg', badge:'Bestseller', badgeClass:'badge-red', tag:'Signature', desc:'Tomatensoße, Mozzarella, gegrilltes Gemüse, Paprika, Champignons, Aubergine, frisches Basilikum' },
+    { id:'p2', name:'Pizza Margherita', price:9.90, image:'./assets/championspizza.jpeg', badge:'Klassiker', badgeClass:'badge-gold', tag:'Klassiker', desc:'San-Marzano-Tomatensoße, Büffelmozzarella, frisches Basilikum, natives Olivenöl extra vergine' },
+    { id:'p3', name:'Pizza Diavola', price:11.90, image:'./assets/championspizza.jpeg', badge:'🌶 Scharf', badgeClass:'badge-red', tag:'Scharf', desc:'Tomatensoße, Mozzarella, scharfe Salami, Peperoni, rote Zwiebeln, Knoblauch, Chiliöl' },
+    { id:'p4', name:'Quattro Stagioni', price:13.50, image:'./assets/alles.jpeg', badge:'Beliebt', badgeClass:'badge-green', tag:'Vier Jahreszeiten', desc:'Tomatensoße, Mozzarella, Schinken, Champignons, Artischocken, Oliven' },
+    { id:'p5', name:'Pizza Prosciutto', price:14.90, image:'./assets/alles1.jpeg', badge:'Premium', badgeClass:'badge-gold', tag:'Premium', desc:'Fior di Latte, Parmaschinken, Rucola, Parmigiano Reggiano, Balsamicoglaze, Olivenöl' },
+    { id:'p6', name:'Pizzaschnecken', price:7.90, image:'./assets/championspizza.jpeg', badge:'Neu', badgeClass:'badge-green', tag:'Vorspeise', desc:'Handgerollte Teigschnecken mit Tomatensoße, Mozzarella, Schinken – serviert mit Kräuterdip' },
+  ],
+  pasta: [
+    { id:'pa1', name:'Spaghetti Bolognese', price:11.50, image:'./assets/bolognese.jpeg', badge:'Bestseller', badgeClass:'badge-red', tag:'Klassiker', desc:'Al dente Spaghetti mit hausgemachter Fleischsoße, Karotten, Sellerie, Tomate, frischem Basilikum' },
+    { id:'pa2', name:'Penne all\'Arrabbiata', price:10.90, image:'./assets/Pasta rot.jpeg', badge:'🌶 Scharf', badgeClass:'badge-red', tag:'Scharf', desc:'Penne mit pikanter Tomatensoße, Knoblauch, Pepperoncino, frische Kräuter und Parmesan' },
+    { id:'pa3', name:'Penne Pesto & Burrata', price:14.90, image:'./assets/pasta grün.jpeg', badge:'Chef\'s Choice', badgeClass:'badge-green', tag:'Vegetarisch', desc:'Hausgemachtes Basilikum-Pesto, Kirschtomaten, Pinienkerne, cremige Burrata, frische Kräuter' },
+    { id:'pa4', name:'Gnocchi al Pesto', price:13.90, image:'./assets/pasta grün.jpeg', badge:'Hausgemacht', badgeClass:'badge-green', tag:'Vegetarisch', desc:'Selbstgemachte Kartoffelgnocchi, Basilikum-Pesto, Kirschtomaten, Rucola, Parmesanspäne' },
+    { id:'pa5', name:'Rigatoni al Ragù', price:13.50, image:'./assets/Pasta rot.jpeg', badge:'Slow Cooked', badgeClass:'badge-gold', tag:'Slow Cooked', desc:'Rigatoni mit langsam geschmortem Fleischragù, Rotwein, Karotten, Tomaten, frisches Basilikum' },
+    { id:'pa6', name:'Tagliatelle Carbonara', price:13.90, image:'./assets/bolognese.jpeg', badge:null, badgeClass:'', tag:'Römisches Original', desc:'Frische Tagliatelle, Ei-Käse-Soße, knuspriger Guanciale, Pecorino Romano, schwarzer Pfeffer' },
+  ],
+  salads: [
+    { id:'s1', name:'Hähnchensalat', price:11.90, image:'./assets/hänchensalat.jpeg', badge:'Bestseller', badgeClass:'badge-red', tag:'Protein-Reich', desc:'Gegrillte Hähnchenbrust, Eisbergsalat, Kirschtomaten, rote Zwiebeln, Mais, Gouda, leichtes Dressing' },
+    { id:'s2', name:'Rucola & Feta Salat', price:10.90, image:'./assets/hänchensalat.jpeg', badge:'Vegetarisch', badgeClass:'badge-green', tag:'Vegetarisch', desc:'Frischer Rucola, Kirschtomaten, Fetakäse, Pinienkerne, Kräuter, Olivenöl-Zitronen-Dressing' },
+    { id:'s3', name:'Döner Salat', price:12.50, image:'./assets/hänchensalat.jpeg', badge:'Beliebt', badgeClass:'badge-gold', tag:'Beliebt', desc:'Bunter Salat-Mix, gewürztes Dönerfleisch, Paprika, Mais, Karotten, Feta, Haus-Dressing' },
+    { id:'s4', name:'Gemischter Salat', price:6.50, image:'./assets/hänchensalat.jpeg', badge:null, badgeClass:'', tag:'Beilage', desc:'Blattsalat-Mix, Tomaten, Gurke, rote Zwiebeln, Karotte, Haus-Salatdressing nach Wahl' },
+    { id:'s5', name:'Insalata Caprese', price:13.90, image:'./assets/alles1.jpeg', badge:'Premium', badgeClass:'badge-gold', tag:'Vegetarisch', desc:'Frische Burrata, Kirschtomaten, Basilikum, Balsamico-Reduktion, natives Olivenöl extra vergine' },
+    { id:'s6', name:'Caesar Salat', price:11.50, image:'./assets/hänchensalat.jpeg', badge:'Neu', badgeClass:'badge-green', tag:'International', desc:'Romana-Herzen, Caesar-Dressing, Croutons, Parmesanspäne – optional mit Hähnchen oder Garnelen' },
+  ]
+};
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let cart = {};          // id -> {item, qty}
+let currentView = 'home';
+let menuCat = 'pizza';
+let orderCat = 'pizza';
+let orderType = 'delivery';  // 'delivery' | 'pickup'
+let guestCount = 2;
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function navigate(viewId) {
+  if (currentView === viewId) { window.scrollTo({top:0,behavior:'smooth'}); return; }
+
+  const prev = document.getElementById('view-' + currentView);
+  const next = document.getElementById('view-' + viewId);
+  if (!next) return;
+
+  prev.classList.remove('active');
+  next.classList.add('active','view-enter');
+  next.addEventListener('animationend', () => next.classList.remove('view-enter'), {once:true});
+
+  currentView = viewId;
+  window.scrollTo({top:0,behavior:'instant'});
+
+  // Update nav link highlights
+  document.querySelectorAll('.nav-link-d').forEach(l => {
+    l.classList.toggle('active', l.dataset.view === viewId);
+  });
+  document.querySelectorAll('.drawer-link').forEach(l => {
+    l.classList.toggle('active', l.dataset.view === viewId);
+  });
+
+  // Lazy-render
+  if (viewId === 'menu') renderMenuGrid('pizza');
+  if (viewId === 'delivery') { renderOrderList('pizza'); updateFloatingCart(); }
+
+  initReveal();
+}
+
+// ═══════════════════════════════════════
+// MOBILE DRAWER
+// ═══════════════════════════════════════
+function toggleDrawer() {
+  const drawer = document.getElementById('mobileDrawer');
+  const btn = document.getElementById('hamburgerBtn');
+  const open = drawer.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeDrawer() {
+  document.getElementById('mobileDrawer').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════
+// MENU RENDERING
+// ═══════════════════════════════════════
+function renderMenuGrid(cat) {
+  menuCat = cat;
+  const grid = document.getElementById('menuGrid');
+  const items = MENU[cat] || [];
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">
+        <img src="${item.image}" alt="${item.name}" loading="lazy" />
+        ${item.badge ? `<div style="position:absolute;top:12px;left:12px;"><span class="badge ${item.badgeClass}">${item.badge}</span></div>` : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-top">
+          <div class="menu-card-name">${item.name}</div>
+          <div class="menu-card-price">€ ${fmtPrice(item.price)}</div>
+        </div>
+        <div style="font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">${item.tag}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div id="mc-ctrl-${item.id}">${renderMenuCtrl(item.id)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMenuCtrl(id) {
+  const qty = cart[id] ? cart[id].qty : 0;
+  if (qty === 0) {
+    return `<button class="add-btn" onclick="addToCart('${id}')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      Hinzufügen
+    </button>`;
+  }
+  return `<div class="qty-ctrl" style="justify-content:center;">
+    <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+    <span class="qty-val">${qty}</span>
+    <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
+  </div>`;
+}
+
+function switchMenuCat(cat) {
+  document.querySelectorAll('#menuTabs .menu-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  renderMenuGrid(cat);
+}
+
+// ═══════════════════════════════════════
+// ORDER VIEW RENDERING
+// ═══════════════════════════════════════
+function renderOrderList(cat) {
+  orderCat = cat;
+  const list = document.getElementById('orderItemList');
+  const items = MENU[cat] || [];
+  list.innerHTML = items.map(item => {
+    const qty = cart[item.id] ? cart[item.id].qty : 0;
+    return `
+    <div class="order-item" id="oi-${item.id}">
+      <div class="order-item-img"><img src="${item.image}" alt="${item.name}" loading="lazy" /></div>
+      <div class="order-item-info">
+        <div class="order-item-name">${item.name}</div>
+        <div class="order-item-price">€ ${fmtPrice(item.price)}</div>
+        ${item.badge ? `<span class="badge ${item.badgeClass}" style="margin-top:6px;">${item.badge}</span>` : ''}
+      </div>
+      <div class="order-item-ctrl" id="oic-${item.id}">${renderOrderCtrl(item.id, qty)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderOrderCtrl(id, qty) {
+  if (qty === 0) {
+    return `<button class="qty-btn" style="width:40px;height:40px;background:var(--red);border-color:var(--red);" onclick="addToCart('${id}')">+</button>`;
+  }
+  return `<div class="qty-ctrl">
+    <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+    <span class="qty-val">${qty}</span>
+    <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
+  </div>`;
+}
+
+function switchOrderCat(cat) {
+  document.querySelectorAll('#orderMenuTabs .menu-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+  renderOrderList(cat);
+}
+
+// ═══════════════════════════════════════
+// CART LOGIC
+// ═══════════════════════════════════════
+function findItem(id) {
+  for (const cat of Object.values(MENU)) {
+    const f = cat.find(i => i.id === id);
+    if (f) return f;
+  }
+  return null;
+}
+
+function addToCart(id) {
+  const item = findItem(id);
+  if (!item) return;
+  if (!cart[id]) cart[id] = {item, qty:0};
+  cart[id].qty++;
+  refreshCartUI(id);
+  updateCartBadge();
+  updateFloatingCart();
+  showToast(`${item.name} hinzugefügt`);
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) { if(delta>0) addToCart(id); return; }
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  refreshCartUI(id);
+  updateCartBadge();
+  updateFloatingCart();
+  renderCartLineItems();
+}
+
+function refreshCartUI(id) {
+  // Menu view
+  const mc = document.getElementById('mc-ctrl-' + id);
+  if (mc) mc.innerHTML = renderMenuCtrl(id);
+  // Order view
+  const oc = document.getElementById('oic-' + id);
+  const qty = cart[id] ? cart[id].qty : 0;
+  if (oc) oc.innerHTML = renderOrderCtrl(id, qty);
+}
+
+function cartTotal() {
+  return Object.values(cart).reduce((s, {item, qty}) => s + item.price * qty, 0);
+}
+function cartCount() {
+  return Object.values(cart).reduce((s, {qty}) => s + qty, 0);
+}
+
+function updateCartBadge() {
+  const count = cartCount();
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  badge.classList.toggle('visible', count > 0);
+}
+
+function updateFloatingCart() {
+  const count = cartCount();
+  const fc = document.getElementById('floatingCart');
+  const show = count > 0 && currentView === 'delivery';
+  fc.classList.toggle('show', show);
+  document.getElementById('fcartCount').textContent = count;
+  const total = cartTotal() + (orderType === 'delivery' ? 2.50 : 0);
+  document.getElementById('fcartTotal').textContent = '€ ' + fmtPrice(total);
+}
+
+// ═══════════════════════════════════════
+// CART DRAWER
+// ═══════════════════════════════════════
+function openCart() {
+  renderCartFull();
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCartFull() {
+  const empty = document.getElementById('cartEmpty');
+  const items = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  const count = cartCount();
+
+  if (count === 0) {
+    empty.style.display = 'block';
+    items.style.display = 'none';
+    footer.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  items.style.display = 'block';
+  footer.style.display = 'block';
+
+  renderCartLineItems();
+  updateCartTotals();
+}
+
+function renderCartLineItems() {
+  const cont = document.getElementById('cartLineItems');
+  const entries = Object.values(cart);
+  if (entries.length === 0) {
+    closeCart();
+    return;
+  }
+  cont.innerHTML = entries.map(({item, qty}) => `
+    <div class="cart-line-item">
+      <div class="cli-img"><img src="${item.image}" alt="${item.name}" loading="lazy"/></div>
+      <div class="cli-info">
+        <div class="cli-name">${item.name}</div>
+        <div class="cli-price">€ ${fmtPrice(item.price)} × ${qty} = € ${fmtPrice(item.price * qty)}</div>
+      </div>
+      <div class="cli-ctrl">
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQtyCart('${item.id}',-1)">−</button>
+          <span class="qty-val" style="min-width:24px;font-size:0.88rem;">${qty}</span>
+          <button class="qty-btn" onclick="changeQtyCart('${item.id}',1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  updateCartTotals();
+}
+
+function changeQtyCart(id, delta) {
+  changeQty(id, delta);
+  renderCartFull();
+}
+
+function updateCartTotals() {
+  const sub = cartTotal();
+  const delivery = orderType === 'delivery' ? 2.50 : 0;
+  const total = sub + delivery;
+  document.getElementById('cartTotalDisplay').textContent = '€ ' + fmtPrice(total);
+  document.getElementById('deliveryCostVal').textContent = orderType === 'delivery' ? '€ 2,50' : 'Kostenlos';
+  document.getElementById('deliveryCostRow').style.display = orderType === 'pickup' ? 'none' : 'flex';
+  const minNote = document.getElementById('cartMinNote');
+  if (orderType === 'delivery' && sub < 10) {
+    minNote.textContent = `Noch € ${fmtPrice(10 - sub)} bis zum Mindestbestellwert`;
+    minNote.style.color = 'var(--red2)';
+  } else {
+    minNote.textContent = '';
+  }
+  updateFloatingCart();
+}
+
+function setOrderType(type) {
+  orderType = type;
+  document.getElementById('typeDelivery').classList.toggle('active', type === 'delivery');
+  document.getElementById('typePickup').classList.toggle('active', type === 'pickup');
+  const df = document.getElementById('deliveryFields');
+  df.style.display = type === 'delivery' ? 'block' : 'none';
+  updateCartTotals();
+}
+
+function submitOrder() {
+  const phone = document.getElementById('cartPhone').value.trim();
+  if (!phone) { showToast('Bitte Telefonnummer eingeben'); document.getElementById('cartPhone').focus(); return; }
+  if (orderType === 'delivery') {
+    const addr = document.getElementById('cartAddress').value.trim();
+    if (!addr) { showToast('Bitte Lieferadresse eingeben'); document.getElementById('cartAddress').focus(); return; }
+  }
+  if (orderType === 'delivery' && cartTotal() < 10) {
+    showToast('Mindestbestellwert von € 10,00 nicht erreicht');
+    return;
+  }
+
+  // Simulate order
+  const code = 'LV-' + Math.random().toString(36).substr(2,6).toUpperCase();
+  document.getElementById('orderCode').textContent = code;
+  document.getElementById('cartLineItems').style.display = 'none';
+  document.getElementById('cartDeliveryForm').style.display = 'none';
+  document.getElementById('orderSuccess').classList.add('show');
+  document.getElementById('cartFooter').style.display = 'none';
+
+  // Clear cart
+  cart = {};
+  updateCartBadge();
+  updateFloatingCart();
+}
+
+// ═══════════════════════════════════════
+// RESERVATION
+// ═══════════════════════════════════════
+function changeGuests(d) {
+  guestCount = Math.max(1, Math.min(20, guestCount + d));
+  document.getElementById('resGuests').value = guestCount;
+  document.getElementById('guestDisplay').textContent = guestCount === 1 ? '1 Person' : guestCount + ' Personen';
+}
+
+function setMinDate() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const s = d.toISOString().split('T')[0];
+  const f = document.getElementById('resDate');
+  if (f) f.min = s;
+}
+
+function validateRes() {
+  let ok = true;
+  const checks = [
+    ['resName', 'resNameErr', v => v.trim().length >= 2],
+    ['resEmail', 'resEmailErr', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ['resPhone', 'resPhoneErr', v => v.trim().length >= 6],
+    ['resDate', 'resDateErr', v => v && new Date(v) > new Date()],
+    ['resTime', 'resTimeErr', v => v !== ''],
+  ];
+  checks.forEach(([id, errId, fn]) => {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    const valid = fn(el.value);
+    el.classList.toggle('error', !valid);
+    err.classList.toggle('show', !valid);
+    if (!valid) ok = false;
+  });
+  const priv = document.getElementById('resPrivacy');
+  if (priv && !priv.checked) {
+    priv.style.outline = '2px solid var(--red)';
+    ok = false;
+  } else if (priv) {
+    priv.style.outline = '';
+  }
+  return ok;
+}
+
+async function submitRes(e) {
+  e.preventDefault();
+  if (!validateRes()) return;
+
+  const btn = document.getElementById('resSubmitBtn');
+  const lbl = document.getElementById('resBtnLabel');
+  const spin = document.getElementById('resSpinner');
+  btn.disabled = true;
+  lbl.textContent = 'Wird gesendet…';
+  spin.style.display = 'inline';
+  spin.style.animation = 'spin 1s linear infinite';
+
+  await new Promise(r => setTimeout(r, 2000));
+
+  const name = document.getElementById('resName').value;
+  const guests = document.getElementById('resGuests').value;
+  const date = document.getElementById('resDate').value;
+  const time = document.getElementById('resTime').value;
+  const code = 'LV-' + Math.random().toString(36).substr(2,8).toUpperCase();
+
+  document.getElementById('resFormCard').style.display = 'none';
+  document.getElementById('resSuccessName').textContent = name.split(' ')[0];
+  document.getElementById('resSuccessGuests').textContent = guests + (guests === '1' ? ' Person' : ' Personen');
+  document.getElementById('resSuccessDate').textContent = fmtDateDE(date);
+  document.getElementById('resSuccessTime').textContent = time;
+  document.getElementById('resSuccessCode').textContent = code;
+  document.getElementById('resSuccess').classList.add('show');
+
+  btn.disabled = false;
+  lbl.textContent = 'Verbindlich reservieren';
+  spin.style.display = 'none';
+}
+
+function resetResForm() {
+  document.getElementById('resSuccess').classList.remove('show');
+  document.getElementById('resFormCard').style.display = 'block';
+  document.getElementById('resForm').reset();
+  guestCount = 2;
+  document.getElementById('guestDisplay').textContent = '2 Personen';
+  document.getElementById('resGuests').value = 2;
+  setMinDate();
+}
+
+// ═══════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOnBackdrop(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+function openCookieSettings() {
+  openModal('cookieSettingsModal');
+}
+function saveCookieSettings() {
+  const analytics = document.getElementById('statCookie').checked;
+  const marketing = document.getElementById('marketCookie').checked;
+  localStorage.setItem('lv_consent', JSON.stringify({necessary:true, analytics, marketing, ts: new Date().toISOString()}));
+  closeModal('cookieSettingsModal');
+  hideCookieBanner();
+  showToast('Cookie-Einstellungen gespeichert');
+}
+
+// ═══════════════════════════════════════
+// COOKIE BANNER
+// ═══════════════════════════════════════
+function initCookieBanner() {
+  if (!localStorage.getItem('lv_consent')) {
+    setTimeout(() => document.getElementById('cookieBanner').classList.add('show'), 1800);
+  }
+}
+function hideCookieBanner() {
+  const b = document.getElementById('cookieBanner');
+  b.style.transform = 'translateY(100%)';
+  setTimeout(() => b.classList.remove('show'), 400);
+}
+function acceptCookies() {
+  localStorage.setItem('lv_consent', JSON.stringify({necessary:true, analytics:true, marketing:true, ts: new Date().toISOString()}));
+  hideCookieBanner();
+}
+function rejectCookies() {
+  localStorage.setItem('lv_consent', JSON.stringify({necessary:true, analytics:false, marketing:false, ts: new Date().toISOString()}));
+  hideCookieBanner();
+}
+
+// ═══════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════
+// SCROLL
+// ═══════════════════════════════════════
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+function handleScroll() {
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('elevated', window.scrollY > 60);
+  const btn = document.getElementById('scrollTop');
+  btn.classList.toggle('show', window.scrollY > 400);
+}
+
+// ═══════════════════════════════════════
+// REVEAL
+// ═══════════════════════════════════════
+function initReveal() {
+  const els = document.querySelectorAll('#view-' + currentView + ' .reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
+    });
+  }, {threshold: 0.1});
+  els.forEach(el => { el.classList.remove('revealed'); obs.observe(el); });
+}
+
+// ═══════════════════════════════════════
+// OPEN STATUS
+// ═══════════════════════════════════════
+function updateOpenStatus() {
+  const el = document.getElementById('openStatus');
+  if (!el) return;
+  const now = new Date();
+  const day = now.getDay(); // 0=Sun,1=Mon,...
+  const hour = now.getHours() + now.getMinutes() / 60;
+  let open = false;
+  if (day === 3) { open = false; } // Wed = Ruhetag
+  else if (day === 0) { open = hour >= 12 && hour < 21.5; } // Sun
+  else if (day === 6) { open = hour >= 12 && hour < 22.5; } // Sat
+  else { open = (hour >= 11.5 && hour < 14) || (hour >= 17 && hour < 22 + (day === 5 ? 0.5 : 0)); }
+  el.textContent = open ? 'Jetzt geöffnet' : 'Aktuell geschlossen';
+  el.style.color = open ? 'var(--olive2)' : 'var(--cream3)';
+  const dot = el.previousElementSibling;
+  if (dot) dot.style.background = open ? 'var(--olive2)' : '#666';
+}
+
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function fmtPrice(n) { return n.toFixed(2).replace('.', ','); }
+function fmtDateDE(s) {
+  const [y,m,d] = s.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+// CSS keyframes for spinner (injected)
+const spinnerStyle = document.createElement('style');
+spinnerStyle.textContent = '@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }';
+document.head.appendChild(spinnerStyle);
+
+// ═══════════════════════════════════════
+// KEYBOARD
+// ═══════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['impressumModal','datenschutzModal','cookieSettingsModal'].forEach(id => closeModal(id));
+    closeCart();
+    closeDrawer();
+  }
+});
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initCookieBanner();
+  setMinDate();
+  renderMenuGrid('pizza');
+  initReveal();
+  updateOpenStatus();
+
+  window.addEventListener('scroll', handleScroll, {passive:true});
+  handleScroll();
+});
+</script>
+</body>
+</html>
